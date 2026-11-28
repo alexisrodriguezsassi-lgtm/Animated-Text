@@ -1,0 +1,867 @@
+@font-face {
+    font-family: "Londrina";
+    src: local("Londrina"),
+        url("LondrinaShadow-Regular.woff") format("woff");
+}
+
+:root {
+    --background-theme1: #fffaf4;
+    --background-theme2: #ffedd5;
+
+    --text-color: #000000;
+    --text-learn-color: #4c84fe;
+
+    --red-text-scale: 1.5;
+    --red-text-padding: 130px;
+    --red-text-color: #a70000;
+    --red-text-color-dark: #5e0000;
+
+    --button-light-color: #000000;
+    --img-light-color: #ffffff;
+}
+
+.light-dark {
+    bottom: 50px;
+    left: 50px;
+    position: fixed;
+    background-color: var(--button-light-color);
+    padding: 10px;
+    width: 50px;
+    height: 50px;
+    border-radius: 100%;
+    font-size: 25px;
+    color: var(--img-light-color);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 80%;
+    transition: 0.175s;
+}
+
+.light-dark img {
+    width: 24px;
+    height: 24px;
+}
+
+.dark-mode {
+    --background-theme1: #211e1a;
+    --background-theme2: #3f3430;
+    --text-color: #fffaf4;
+    --text-learn-color: #78a3ff;
+
+    --red-text-color: #ff4c4c;
+    --red-text-color-dark: #7e4c4c;
+
+    --button-light-color: #ffffff;
+    --img-light-color: #000000;
+}
+
+.light-dark:hover {
+    transform: scale(1.125);
+    opacity: 100%;
+}
+
+.black-rectangle,
+.black-rectangle2,
+.black-rectangle3,
+.black-rectangle4 {
+    height: 100vh;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 10;
+
+    pointer-events: none;
+
+    animation-name: background-animation1;
+    animation-duration: 7s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+    animation-direction: alternate;
+}
+
+
+.black-rectangle {
+    width: 1200px;
+    background-color: #ffffff;
+    animation-delay: 6s;
+    pointer-events: none;
+    mix-blend-mode: difference;
+}
+
+.black-rectangle2 {
+    width: 600px;
+    background-color: #ffaf01;
+    animation-delay: 6.25s;
+    pointer-events: none;
+}
+
+.black-rectangle3 {
+    width: 800px;
+    background-color: #897861;
+    animation-delay: 6.1s;
+    animation-direction: alternate-reverse;
+    pointer-events: none;
+}
+
+.black-rectangle4 {
+    width: 600px;
+    background-color: #ad8f2f;
+    animation-delay: 6s;
+    animation-direction: alternate-reverse;
+    pointer-events: none;
+    mix-blend-mode: difference;
+}
+
+@keyframes background-animation1 {
+    0% {
+        transform: translateX(100%);
+    }
+
+    35.71% {
+        transform: translateX(100%);
+    }
+
+    64.29% {
+        transform: translateX(-100vw);
+    }
+
+    100% {
+        transform: translateX(-100vw);
+    }
+}
+
+body {
+    margin: 0;
+    background-color: var(--background-theme1);
+
+    animation-name: color-gradiant;
+    animation-timeline: scroll(root);
+
+    transition: color 0.5s ease-in-out;
+
+}
+
+@keyframes color-gradiant {
+
+    0% {
+        background-color: var(--background-theme1);
+    }
+
+    100% {
+        background-color: var(--background-theme2);
+    }
+}
+
+p {
+    font-family: "Londrina";
+}
+
+
+.appearing-scrolling {
+    animation-name: scrolling-appear;
+    animation-timeline: scroll(root);
+    animation-timing-function: ease-in;
+    display: inline-block
+}
+
+@keyframes scrolling-appear {
+    0% {
+        opacity: 10%;
+    }
+
+    25% {
+        opacity: 100%;
+    }
+
+    100% {
+        opacity: 100%;
+    }
+}
+
+.content {
+    position: absolute;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 50px;
+    font-size: 200px;
+    color: var(--text-color);
+    margin: 0;
+
+    transition: color 0.5s ease-in-out;
+}
+
+.support-text {
+    transform: scale(1);
+    transition: 0.15s;
+
+    opacity: 10%;
+    animation-name: support-bright;
+    animation-duration: 2.25s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    display: inline-block
+}
+
+.support-text:hover {
+    transform: scale(1.05);
+    animation: none;
+    opacity: 15%;
+}
+
+@keyframes support-bright {
+
+    0% {
+        transform: scale(1);
+    }
+
+    40% {
+        transform: scale(1.025);
+    }
+
+    80% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+.should-text:hover {
+    animation-name: should-anim;
+    animation-duration: 0.6s;
+    animation-iteration-count: 999;
+    /* animation-direction: reverse; */
+    animation-timing-function: steps(1);
+    display: inline-block;
+}
+
+@keyframes should-anim {
+    0% {
+        transform: scale(1.075) rotate(-5deg);
+    }
+
+    33% {
+        transform: scale(1.05) rotate(8deg);
+    }
+
+    66% {
+        transform: scale(1.1) rotate(-2deg);
+    }
+
+    100% {
+        transform: scale(1.02) rotate(0deg);
+    }
+
+}
+
+.losing-text {
+    animation-name: losing-animation;
+    animation-timeline: scroll(root);
+    /* transform-origin: bottom center; */
+    display: inline-block;
+}
+
+@keyframes losing-animation {
+    0% {
+        transform: scale(1) rotate(0deg);
+        color: var(--red-text-color-dark);
+        padding-right: 0px;
+        padding-left: 0px;
+    }
+
+    50% {
+        transform: scale(var(--red-text-scale)) rotate(2deg);
+        color: var(--red-text-color);
+        padding-right: var(--red-text-padding);
+        padding-left: var(--red-text-padding);
+    }
+
+    100% {
+        transform: scale(1) rotate(0deg);
+        padding-right: 0px;
+        padding-left: 0px;
+        color: var(--red-text-color-dark);
+    }
+}
+
+.fault-text {
+    animation-name: fault-animation;
+    animation-timeline: scroll(root);
+    display: inline-block;
+}
+
+@keyframes fault-animation {
+    0% {
+        transform: scale(1) rotate(0deg);
+        padding-right: 0px;
+        padding-left: 0px;
+        color: var(--red-text-color-dark);
+    }
+
+    15% {
+        transform: scale(1) rotate(0deg);
+        padding-right: 0px;
+        padding-left: 0px;
+        color: var(--red-text-color-dark);
+    }
+
+    75% {
+        transform: scale(var(--red-text-scale)) rotate(2deg);
+        padding-right: var(--red-text-padding);
+        padding-left: var(--red-text-padding);
+        color: var(--red-text-color);
+    }
+
+    100% {
+        transform: scale(1) rotate(0deg);
+        padding-right: 0px;
+        padding-left: 0px;
+        color: var(--red-text-color-dark);
+    }
+}
+
+
+.on-click-support {
+    animation-name: on-click-support;
+    animation-duration: 0.6s;
+    animation-iteration-count: 1;
+    display: inline-block;
+    animation-fill-mode: forwards;
+    animation-timing-function: Out Back;
+
+}
+
+@keyframes on-click-support {
+
+    0% {
+        transform: scale(1);
+        opacity: 0.9;
+    }
+
+    25% {
+        transform: scale(1.125);
+        color: #ffaf01;
+        opacity: 1
+    }
+
+    75% {
+        transform: scale(1.025);
+        color: #ffd231;
+        opacity: 1
+    }
+
+    100% {
+        transform: scale(1.025);
+        color: #ffd231;
+        opacity: 1
+    }
+
+}
+
+
+.hide-next {
+    opacity: 0%;
+    visibility: hidden;
+}
+
+.show-next {
+    opacity: 0%;
+    visibility: visible;
+
+    animation-name: show-next;
+    animation-duration: 0.9s;
+    animation-iteration-count: 1;
+    display: inline-block;
+    animation-fill-mode: forwards;
+    animation-timing-function: Out Back;
+}
+
+@keyframes show-next {
+    0% {
+        opacity: 0%;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 100%;
+    }
+}
+
+.end-e {
+    animation-name: ended-animation;
+    animation-duration: 0.9s;
+    animation-iteration-count: infinite;
+    display: inline-block;
+    animation-timing-function: ease-in-out;
+
+    transform-origin: bottom center;
+}
+
+.end-n {
+    animation-name: ended-animation;
+    animation-delay: 100ms;
+    animation-duration: 0.9s;
+    animation-iteration-count: infinite;
+    display: inline-block;
+    animation-timing-function: ease-in-out;
+
+    transform-origin: bottom center;
+}
+
+.end-d {
+    animation-name: ended-animation;
+    animation-delay: 200ms;
+    animation-duration: 0.9s;
+    animation-iteration-count: infinite;
+    display: inline-block;
+    animation-timing-function: ease-in-out;
+
+    transform-origin: bottom center;
+}
+
+.end-e2 {
+    animation-name: ended-animation;
+    animation-delay: 300ms;
+    animation-duration: 0.9s;
+    animation-iteration-count: infinite;
+    display: inline-block;
+    animation-timing-function: ease-in-out;
+
+    transform-origin: bottom center;
+}
+
+.end-d2 {
+    animation-name: ended-animation;
+    animation-delay: 300ms;
+    animation-duration: 0.9s;
+    animation-iteration-count: infinite;
+    display: inline-block;
+    animation-timing-function: ease-in-out;
+
+    transform-origin: bottom center;
+}
+
+@keyframes ended-animation {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    45% {
+        transform: translateY(-6px) rotate(4deg);
+    }
+
+    90% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+.learn-l-text {
+    animation-name: learn-animation;
+    animation-delay: 0ms;
+    animation-duration: 0.9s;
+    animation-iteration-count: infinite;
+    display: inline-block;
+    animation-timing-function: ease-in-out;
+
+    transform-origin: bottom center;
+}
+
+.learn-e-text {
+    animation-name: learn-animation;
+    animation-delay: 150ms;
+    animation-duration: 0.9s;
+    animation-iteration-count: infinite;
+    display: inline-block;
+    animation-timing-function: ease-in-out;
+
+    transform-origin: bottom center;
+}
+
+.learn-a-text {
+    animation-name: learn-animation;
+    animation-delay: 300ms;
+    animation-duration: 0.9s;
+    animation-iteration-count: infinite;
+    display: inline-block;
+    animation-timing-function: ease-in-out;
+
+    transform-origin: bottom center;
+}
+
+.learn-r-text {
+    animation-name: learn-animation;
+    animation-delay: 450ms;
+    animation-duration: 0.9s;
+    animation-iteration-count: infinite;
+    display: inline-block;
+    animation-timing-function: ease-in-out;
+
+    transform-origin: bottom center;
+}
+
+.learn-n-text {
+    animation-name: learn-animation;
+    animation-delay: 600ms;
+    animation-duration: 0.9s;
+    animation-iteration-count: infinite;
+    display: inline-block;
+    animation-timing-function: ease-in-out;
+
+    transform-origin: bottom center;
+}
+
+@keyframes learn-animation {
+    0% {
+        color: var(--text-color);
+    }
+
+    30% {
+        color: var(--text-learn-color);
+    }
+
+    60% {
+        color: var(--text-color);
+    }
+
+    100% {
+        color: var(--text-color);
+    }
+}
+
+
+.we-ended-text,
+.all-your-text,
+.you-should-text,
+.you-should-text2 {
+    animation-timeline: scroll(root);
+    animation-timing-function: ease-in-out;
+    display: inline-block;
+}
+
+/* WE ENDED */
+
+.we-ended-text {
+    animation-name: we-ended-text;
+}
+
+@keyframes we-ended-text {
+    0% {
+        padding-block: 0px;
+    }
+
+    20% {
+        padding-block: 60px;
+    }
+
+    40%,
+    100% {
+        padding-block: 0px;
+    }
+}
+
+/* ALL YOUR */
+
+.all-your-text {
+    animation-name: all-your-text;
+}
+
+@keyframes all-your-text {
+
+    0%,
+    30% {
+        padding-block: 0px;
+    }
+
+    50% {
+        padding-block: 60px;
+    }
+
+    70%,
+    100% {
+        padding-block: 0px;
+    }
+}
+
+/* YOU SHOULD */
+
+.you-should-text {
+    animation-name: you-should-text;
+}
+
+@keyframes you-should-text {
+
+    0%,
+    60% {
+        padding-block: 0px;
+    }
+
+    80% {
+        padding-block: 60px;
+    }
+
+    100% {
+        padding-block: 30px;
+    }
+}
+
+/* YOU SHOULD 2 */
+
+.you-should-text2 {
+    animation-name: you-should-text2;
+}
+
+@keyframes you-should-text2 {
+
+    0%,
+    75% {
+        padding-block: 0px;
+    }
+
+    95% {
+        padding-block: 60px;
+    }
+
+    100% {
+        padding-block: 40px;
+    }
+}
+
+@media screen and (max-width:1600px) {
+    .content {
+        font-size: 125px;
+    }
+
+    :root {
+        --red-text-scale: 1.3;
+        --red-text-padding: 60px;
+    }
+
+}
+
+@media screen and (max-width:1050px) {
+    .content {
+        font-size: 100px;
+    }
+
+    :root {
+        --red-text-scale: 1.15;
+        --red-text-padding: 30px;
+    }
+
+}
+
+@media screen and (max-width:580px) {
+    .content {
+        font-size: 90px;
+    }
+
+    :root {
+        --red-text-scale: 1.15;
+        --red-text-padding: 20px;
+    }
+}
+
+/* INTRODUCTION */
+
+.intro {
+    font-size: 280px;
+    margin: 0px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.intro-you {
+    animation-name: intro-animation;
+    animation-duration: 1.25s;
+    animation-iteration-count: 1;
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(0.47, 0.99, 0.37, 0.69);
+    position: fixed;
+}
+
+.intro-should {
+    animation-name: intro-animation2;
+    animation-duration: 1.25s;
+    animation-delay: 0.4s;
+    animation-iteration-count: 1;
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(0.47, 0.99, 0.37, 0.69);
+    position: fixed;
+}
+
+.intro-haved {
+    animation-name: intro-animation;
+    animation-duration: 1.25s;
+    animation-delay: 0.8s;
+    animation-iteration-count: 1;
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(0.47, 0.99, 0.37, 0.69);
+    position: fixed;
+}
+
+.intro-picked {
+    animation-name: intro-animation2;
+    animation-duration: 1.25s;
+    animation-delay: 1.2s;
+    animation-iteration-count: 1;
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(0.47, 0.99, 0.37, 0.69);
+    position: fixed;
+}
+
+.intro-mercy {
+    animation-name: intro-animation;
+    animation-duration: 1.25s;
+    animation-delay: 1.6s;
+    animation-iteration-count: 1;
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(0.47, 0.99, 0.37, 0.69);
+    position: fixed;
+}
+
+@keyframes intro-animation {
+    0% {
+        transform: translateY(-150vh) scale(1.6) rotate(-16deg);
+        color: #000000;
+        opacity: 75%;
+    }
+
+    10% {
+        color: #000000;
+        opacity: 75%;
+    }
+
+    40% {
+        color: #ffaf01;
+        opacity: 100%;
+    }
+
+    50% {
+        transform: translateY(0) scale(1.14) rotate(1deg);
+        color: #ffaf01;
+        opacity: 100%;
+    }
+
+    100% {
+        transform: translateY(100vh) scale(0.88) rotate(-10deg);
+        color: #000000;
+        opacity: 0%;
+    }
+}
+
+@keyframes intro-animation2 {
+    0% {
+        transform: translateY(-150vh) scale(1.6) rotate(16deg);
+        color: #000000;
+        opacity: 75%;
+    }
+
+    10% {
+        color: #000000;
+        opacity: 75%;
+    }
+
+    40% {
+        color: #ffaf01;
+        opacity: 100%;
+    }
+
+    50% {
+        transform: translateY(0) scale(1.14) rotate(-1deg);
+        color: #ffaf01;
+        opacity: 100%;
+    }
+
+    100% {
+        transform: translateY(100vh) scale(0.88) rotate(10deg);
+        color: #000000;
+        opacity: 0%;
+    }
+}
+
+.curtain-transition {
+    width: 100vw;
+    height: 100vh;
+    background-color: #ffd689;
+    position: fixed;
+    left: 0px;
+    top: 0px;
+
+    z-index: 999999;
+
+    animation-name: curtain-transition;
+    animation-duration: 1.5s;
+    animation-delay: 2.45s;
+    animation-iteration-count: 1;
+    animation-fill-mode: both;
+    animation-timing-function: ease-in-out;
+    position: fixed;
+}
+
+@keyframes curtain-transition {
+    0% {
+        transform: translateY(-100vh);
+    }
+
+    35% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(0vh);
+    }
+
+    /* 68% {
+        background-color: #f6ce84;
+    }
+
+    83% {
+        background-color: var(--background-theme1);
+    } */
+
+    100% {
+        transform: translateY(100vh);
+        /* background-color: var(--background-theme1); */
+    }
+}
+
+.after-intro {
+    visibility: hidden;
+
+    animation-name: after-intro;
+    animation-duration: 0.1s;
+    animation-delay: 2.9s;
+    animation-iteration-count: 1;
+    animation-fill-mode: both;
+}
+
+@keyframes after-intro {
+    0% {
+        visibility: hidden;
+    }
+
+    100% {
+        visibility: visible;
+    }
+}
+
+/* PALETTE DE COULEUR
+
+#ffedd5
+#f5e4a9
+#ffffff
+#211e1a
+#ffaf01
+*/
