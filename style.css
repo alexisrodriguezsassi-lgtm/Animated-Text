@@ -538,47 +538,20 @@ p {
     }
 }
 
-
 .we-ended-text,
 .all-your-text,
 .you-should-text,
 .you-should-text2 {
-    animation-timeline: scroll(root);
+    animation-name: text-spacing;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
     animation-timing-function: ease-in-out;
+    animation-fill-mode: both;
     display: inline-block;
 }
 
-/* WE ENDED */
-
-.we-ended-text {
-    animation-name: we-ended-text;
-}
-
-@keyframes we-ended-text {
+@keyframes text-spacing {
     0% {
-        padding-block: 0px;
-    }
-
-    20% {
-        padding-block: 60px;
-    }
-
-    40%,
-    100% {
-        padding-block: 0px;
-    }
-}
-
-/* ALL YOUR */
-
-.all-your-text {
-    animation-name: all-your-text;
-}
-
-@keyframes all-your-text {
-
-    0%,
-    30% {
         padding-block: 0px;
     }
 
@@ -586,53 +559,8 @@ p {
         padding-block: 60px;
     }
 
-    70%,
     100% {
         padding-block: 0px;
-    }
-}
-
-/* YOU SHOULD */
-
-.you-should-text {
-    animation-name: you-should-text;
-}
-
-@keyframes you-should-text {
-
-    0%,
-    60% {
-        padding-block: 0px;
-    }
-
-    80% {
-        padding-block: 60px;
-    }
-
-    100% {
-        padding-block: 30px;
-    }
-}
-
-/* YOU SHOULD 2 */
-
-.you-should-text2 {
-    animation-name: you-should-text2;
-}
-
-@keyframes you-should-text2 {
-
-    0%,
-    75% {
-        padding-block: 0px;
-    }
-
-    95% {
-        padding-block: 60px;
-    }
-
-    100% {
-        padding-block: 40px;
     }
 }
 
